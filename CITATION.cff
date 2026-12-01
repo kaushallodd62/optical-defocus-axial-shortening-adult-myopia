@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the accompanying manuscript and the relevant original datasets."
+title: "Optical Defocus and Axial Shortening in Adults"
+authors:
+  - family-names: Lodd
+    given-names: Kaushal
+    affiliation: "University of Minnesota Twin Cities"
+repository-code: "https://github.com/kaushallodd62/optical-defocus-axial-shortening-adult-myopia"
