@@ -1,6 +1,6 @@
 # LaTeX manuscript source
 
-This directory contains the manuscript source. It was revised on 2026-12-01 with post-publication sensitivity analyses; [the released PDF](../paper/optical-defocus-and-axial-shortening-in-adults.pdf) was built from the earlier version and needs rebuilding.
+This directory contains the manuscript source. It was revised on 2026-12-01 with post-publication sensitivity analyses, and [the PDF](../paper/optical-defocus-and-axial-shortening-in-adults.pdf) was rebuilt from this revision with Tectonic 0.17.0.
 
 ## Compile
 
