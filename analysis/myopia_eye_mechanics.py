@@ -5,7 +5,7 @@ from pathlib import Path
 
 import gmsh
 import numpy as np
-from skfem import Basis, BilinearForm, ElementTriP2, ElementVector, LinearForm, MeshTri
+from skfem import Basis, BilinearForm, ElementTriP2, ElementVector, FacetBasis, LinearForm, MeshTri
 from skfem import asm, condense, solve
 
 
@@ -100,15 +100,65 @@ def choroid_expansion(v, w):
     return radius * profile * (3 * w.lam + 2 * w.mu) * (radial + axial + hoop)
 
 
-def simulate(mesh, partitions, wall_facets, thickening, patch_width_mm=np.inf):
-    basis = Basis(mesh, ElementVector(ElementTriP2()), intorder=5)
+@LinearForm
+def choroid_thickness_expansion(v, w):
+    """Unit expansion strain along the local shell normal only (e* = n n)."""
+    radius = w.x[0]
+    radial, axial, hoop, shear = strain(v, radius)
+    normal_r = radius
+    normal_z = w.x[1] - w.center
+    length = np.sqrt(normal_r ** 2 + normal_z ** 2)
+    normal_r, normal_z = normal_r / length, normal_z / length
+    profile = np.exp(-0.5 * (radius / w.width) ** 2)
+    # sigma* : eps(v) with sigma* = lam I + 2 mu n n for unit strain e* = n n.
+    return radius * profile * (
+        w.lam * (radial + axial + hoop)
+        + 2 * w.mu * (normal_r ** 2 * radial + normal_z ** 2 * axial)
+        + 4 * w.mu * normal_r * normal_z * shear
+    )
+
+
+@BilinearForm
+def winkler(u, v, w):
+    """Elastic foundation on the outer sclera acting on normal displacement."""
+    return w.x[0] * w.k * (u[0] * w.n[0] + u[1] * w.n[1]) * (v[0] * w.n[0] + v[1] * w.n[1])
+
+
+def globe_center(mesh, wall_facets):
+    """Axial position of the sphere centre fitted to the outer scleral nodes."""
+    r, z = mesh.p[:, np.unique(mesh.facets[:, wall_facets])]
+    # r^2 + z^2 = 2 z c + (R^2 - c^2), linear in c and the constant.
+    design = np.column_stack([2 * z, np.ones_like(z)])
+    (center, _), *_ = np.linalg.lstsq(design, r ** 2 + z ** 2, rcond=None)
+    radius = np.sqrt(r ** 2 + (z - center) ** 2)
+    if radius.std() > 0.05 * radius.mean():
+        raise ValueError("Outer scleral boundary is not close to spherical")
+    return center
+
+
+def simulate(mesh, partitions, wall_facets, thickening, patch_width_mm=np.inf,
+             expansion="isotropic", foundations=()):
+    """Yield (support label, retina, inner sclera, outer sclera) axial motion in µm.
+
+    expansion: "isotropic" (original) or "thickness" (strain along shell normal only).
+    foundations: Winkler stiffnesses in MPa/mm for the outer sclera, between free and fixed.
+    """
+    element = ElementVector(ElementTriP2())
+    basis = Basis(mesh, element, intorder=5)
     stiffness = sum(
         asm(elasticity, basis.with_elements(partitions[tissue]), lam=lam, mu=mu)
         for tissue, (lam, mu) in TISSUES.items()
     )
     lam, mu = TISSUES[7]
-    load = asm(choroid_expansion, basis.with_elements(partitions[7]),
-               lam=lam, mu=mu, width=patch_width_mm)
+    choroid = basis.with_elements(partitions[7])
+    if expansion == "isotropic":
+        load = asm(choroid_expansion, choroid, lam=lam, mu=mu, width=patch_width_mm)
+    elif expansion == "thickness":
+        load = asm(choroid_thickness_expansion, choroid, lam=lam, mu=mu,
+                   width=patch_width_mm, center=globe_center(mesh, wall_facets))
+    else:
+        raise ValueError(f"Unknown expansion mode: {expansion}")
+    wall_basis = FacetBasis(mesh, element, facets=wall_facets, intorder=5)
     axis = basis.get_dofs(lambda p: np.isclose(p[0], 0, atol=1e-6)).all(["u^1"])
     rim = basis.get_dofs(lambda p: np.isclose(p[0], CAP_RADIUS_MM, atol=1e-6)).all()
     rim_and_axis = np.union1d(rim, axis)
@@ -124,11 +174,15 @@ def simulate(mesh, partitions, wall_facets, thickening, patch_width_mm=np.inf):
             raise ValueError("A central retinal or scleral interface node is missing")
         nodes.append(found[0])
     sample = basis.nodal_dofs[1, nodes]
-    for support, fixed in (
-        ("Fixed outer wall", np.union1d(rim_and_axis, wall_dofs)),
-        ("Free outer wall", rim_and_axis),
-    ):
-        displacement = solve(*condense(stiffness, load, D=fixed))[sample]
+    supports = [
+        ("Fixed outer wall", np.union1d(rim_and_axis, wall_dofs), stiffness),
+        ("Free outer wall", rim_and_axis, stiffness),
+    ]
+    for k in foundations:
+        supports.append((f"Foundation {k:g}", rim_and_axis,
+                         stiffness + asm(winkler, wall_basis, k=k)))
+    for support, fixed, matrix in supports:
+        displacement = solve(*condense(matrix, load, D=fixed))[sample]
         if not np.isfinite(displacement).all():
             raise ValueError("Nonfinite elastic solution")
         retina, inner_wall, outer_wall = displacement
@@ -175,29 +229,40 @@ def main():
     parser.add_argument("--patch-width", type=float, action="append",
                         help="Gaussian radial width in mm, repeat to compare; uniform if omitted")
     parser.add_argument("--workbook", type=Path, help="Delshad workbook for the participant comparison")
+    parser.add_argument("--expansion", action="append", choices=("isotropic", "thickness"),
+                        help="Choroid expansion mode, repeat to compare; isotropic if omitted. "
+                             "'thickness' expands only along the local shell normal.")
+    parser.add_argument("--foundation", type=float, action="append", default=[],
+                        help="Winkler stiffness in MPa/mm on the outer sclera, repeat to sweep")
     args = parser.parse_args()
     if not np.isfinite(args.thickening):
         parser.error("Thickness change must be finite")
     if args.patch_width and any(not np.isfinite(width) or width <= 0 for width in args.patch_width):
         parser.error("Patch widths must be finite and positive")
+    if any(not np.isfinite(k) or k <= 0 for k in args.foundation):
+        parser.error("Foundation stiffnesses must be finite and positive")
     widths = args.patch_width or [np.inf]
+    expansions = args.expansion or ["isotropic"]
     print(f"Input: central choroid thickness change {args.thickening:+.3f} µm")
     print("Negative displacement is toward the front. Local motion in µm.")
-    print("Mesh size (mm) | Triangles | Patch width (mm) | Support | Retina | Inner sclera | Outer sclera")
+    print("Foundation stiffness in MPa/mm. Mesh size (mm) | Triangles | Expansion | "
+          "Patch width (mm) | Support | Retina | Inner sclera | Outer sclera")
     predictions = {}
     for spacing in (0.20, 0.10, 0.05):
         mesh, partitions, wall = posterior_mesh(args.geometry, spacing)
-        for width in widths:
-            unit_predictions = list(simulate(mesh, partitions, wall, 1.0, width))
-            label = f"{width:g}" if np.isfinite(width) else "uniform"
-            predictions[width] = (label, unit_predictions)
-            for support, unit_motion in unit_predictions:
-                retina, inner, outer = args.thickening * unit_motion
-                print(f"{spacing:14.2f} | {mesh.nelements:9d} | {label:>16} | {support:16} | "
-                      f"{retina:+7.2f} | {inner:+12.2f} | {outer:+12.2f}")
+        for mode in expansions:
+            for width in widths:
+                unit_predictions = list(simulate(mesh, partitions, wall, 1.0, width,
+                                                 mode, args.foundation))
+                label = f"{width:g}" if np.isfinite(width) else "uniform"
+                predictions[mode, width] = (f"{mode}, {label}", unit_predictions)
+                for support, unit_motion in unit_predictions:
+                    retina, inner, outer = args.thickening * unit_motion
+                    print(f"{spacing:14.2f} | {mesh.nelements:9d} | {mode:>9} | {label:>16} | "
+                          f"{support:16} | {retina:+7.2f} | {inner:+12.2f} | {outer:+12.2f}")
     if args.workbook:
         for label, unit_predictions in predictions.values():
-            print(f"\nPatch width (mm): {label}")
+            print(f"\nExpansion, patch width (mm): {label}")
             compare_workbook(args.workbook, unit_predictions)
 
 

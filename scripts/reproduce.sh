@@ -19,6 +19,10 @@ python3 analysis/myopia_wall_proxy.py "$B"
 python3 analysis/myopia_adult_choroid_benchmark.py
 python3 analysis/myopia_eye_mechanics.py "$G" --workbook "$B" \
     --patch-width 0.75 --patch-width 2
+python3 analysis/myopia_eye_mechanics.py "$G" --workbook "$B" \
+    --expansion isotropic --expansion thickness \
+    --patch-width 0.75 --patch-width 2 --patch-width 1000 \
+    --foundation 0.001 --foundation 0.01 --foundation 0.1 --foundation 1 --foundation 10
 python3 analysis/myopia_off_exposure.py "$G" "$B"
 python3 analysis/myopia_chick_wall_proxy.py "$D/zhu_wallman_2009_chick_means.csv" \
     --recovery "$D/zhu_mcfadden_2020_chick_recovery.csv"

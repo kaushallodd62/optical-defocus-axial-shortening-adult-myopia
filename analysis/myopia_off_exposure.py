@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import statistics
 
 from myopia_eye_mechanics import myopic_continuous_pairs, posterior_mesh, simulate
 
@@ -12,6 +13,8 @@ PRINCIPAL_PLANE_TO_RETINA_M = 0.0225
 FOLLOW_UP_HOURS = (0, 2, 6, 24, 72, 168, 336, 672, 1344)
 CHOROID_RECOVERY_HOURS = 2
 WALL_RECOVERIES = (("2 h", 2), ("3 d", 72), ("7 d", 168), ("14 d", 336), ("30 d", 720))
+# Two-sided 97.5% Student t quantiles by degrees of freedom (standard tables).
+T_975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306}
 
 
 def refraction_change(length_change_um):
@@ -73,6 +76,32 @@ def main():
         print(f"{label:27} | " + " | ".join(formatted))
     print("The error bound includes residual drift and alignment error in the adjusted group reading.")
     print("Recovery times and persistent wall motion are hypothetical. No off-exposure values were fitted.")
+
+    # Uncertainty in the scenario amplitude itself: one residual per paired myopic participant.
+    residuals = [a - gain * c for a, c in zip(axial_changes, thickness_changes)]
+    n = len(residuals)
+    sd = statistics.stdev(residuals)
+    half = T_975[n - 1] * sd / math.sqrt(n)
+    print(f"\nPer-participant residuals (µm, n={n}): " +
+          ", ".join(f"{value:+.2f}" for value in sorted(residuals)))
+    print(f"Mean {extra:+.3f}, SD {sd:.3f}, descriptive 95% t interval "
+          f"{extra - half:+.3f} to {extra + half:+.3f} µm (includes zero: {extra - half <= 0 <= extra + half})")
+    print("Same-time AL and ChT were not measured, so each residual also carries timing error.")
+    amplitudes = (("Interval bound nearer zero", min(abs(extra - half), abs(extra + half))
+                   if (extra - half) * (extra + half) > 0 else 0.0),
+                  ("Mean", magnitude),
+                  ("Interval bound farther from zero", max(abs(extra - half), abs(extra + half))))
+    print("\nAmplitude case | |w0| (µm) | 56-day half-width ceiling, 30 d / 60 d (µm) | Refraction (D)")
+    for label, amplitude in amplitudes:
+        ceilings = [wall_gap(amplitude, 56 * 24, days * 24) / 2 for days in (30, 60)]
+        print(f"{label:32} | {amplitude:9.3f} | {ceilings[0]:.3f} / {ceilings[1]:.3f}"
+              f" | {refraction_change(-amplitude):+.4f}")
+
+    # Scale reference: axial shortening that would remove 1 D of myopia in the same reduced eye.
+    one_dioptre = POSTERIOR_INDEX / (POSTERIOR_INDEX / PRINCIPAL_PLANE_TO_RETINA_M + 1.0)
+    one_dioptre_um = (PRINCIPAL_PLANE_TO_RETINA_M - one_dioptre) * 1e6
+    print(f"\nScale: removing 1.00 D in this reduced eye needs about {one_dioptre_um:.0f} µm of shortening,"
+          f" {one_dioptre_um / magnitude:.0f} times the mean scenario amplitude.")
 
 
 if __name__ == "__main__":

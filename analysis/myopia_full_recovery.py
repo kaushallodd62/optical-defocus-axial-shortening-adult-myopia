@@ -7,6 +7,7 @@ shortening relative to the same session's baseline, in micrometers.
 Unweighted errors summarize group means from the same 26 participants.
 """
 
+from itertools import product
 from math import exp, inf, isclose, sqrt
 from statistics import mean
 
@@ -18,6 +19,8 @@ SHORTENING = (8.0, 5.0, 6.2, 6.4, 6.3, 4.0)
 # Figure 2.3 shows the no-defocus session separately. These means are
 # graph readings to approximately the nearest micrometer.
 CONTROL = (2.0, 2.0, 2.0, 0.0, 1.0, 1.0)
+SCENARIOS = (("Lasting offset", inf), ("2 hours", 120), ("16 hours", 960),
+             ("3 days", 4320), ("7 days", 10080))
 FAST_TIMES = (0.0,) + tuple(0.02 * 3000 ** (index / 1200) for index in range(1201))
 
 
@@ -72,8 +75,7 @@ def main():
     print("\nShortening predicted (µm). Readings stop at minute 20.")
     print("Slow assumption | Fit RMSE | Fast constant (min) | 20 min | 2 h | 24 h | 72 h")
     fits = []
-    for label, slow_time in (("Lasting offset", inf), ("2 hours", 120), ("16 hours", 960),
-                             ("3 days", 4320), ("7 days", 10080)):
+    for label, slow_time in SCENARIOS:
         sse, fast_time, fast_amp, slow_amp = fit_slow_time(slow_time, SHORTENING)
         rmse = sqrt(sse / len(TIMES))
         assert rmse >= floor
@@ -100,9 +102,28 @@ def main():
     adjusted = tuple(value - control for value, control in zip(SHORTENING, CONTROL))
     print("\nSensitivity: subtract the separately plotted clear condition.")
     print("Approximate adjusted means (µm):", tuple(round(value, 1) for value in adjusted))
-    for label, slow_time in (("Lasting offset", inf), ("7 days", 10080)):
+    for label, slow_time in SCENARIOS:
         sse, _, _, _ = fit_slow_time(slow_time, adjusted)
         print(f"{label:15}: RMSE {sqrt(sse / len(TIMES)):.3f} µm")
+
+    # Text values at 0, 2 and 20 minutes are integers, so each may be off by up to 0.5 µm.
+    print("\nRounding sensitivity: shift each text-rounded mean by ±0.5 µm (8 corner cases).")
+    rounded = (0, 1, 5)
+    wins = {label: 0 for label, _ in SCENARIOS}
+    ranges = {label: [inf, -inf] for label, _ in SCENARIOS}
+    for signs in product((-0.5, 0.5), repeat=len(rounded)):
+        series = list(SHORTENING)
+        for index, shift in zip(rounded, signs):
+            series[index] += shift
+        errors = {label: sqrt(fit_slow_time(slow_time, series)[0] / len(TIMES))
+                  for label, slow_time in SCENARIOS}
+        wins[min(errors, key=errors.get)] += 1
+        for label, error in errors.items():
+            ranges[label] = [min(ranges[label][0], error), max(ranges[label][1], error)]
+    print("Scenario        | RMSE range (µm) | Corner cases where it fits best")
+    for label, _ in SCENARIOS:
+        low, high = ranges[label]
+        print(f"{label:15} | {low:.3f}–{high:.3f}   | {wins[label]}")
     print("Reversible time constants are sensitivity assumptions. Error gaps are illustrative,")
     print("with no statistical preference or measurement-precision estimate implied.")
 

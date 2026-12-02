@@ -35,6 +35,14 @@ bash scripts/reproduce.sh
 
 The runner retrieves a pinned external CAD file, verifies its SHA-256 hash, and prints the analysis results. The paper's reproduction appendix gives commands for individual analyses and explains calculations made directly from published tables.
 
+## Post-publication sensitivity analyses (2026-12-01)
+
+These checks were added after the paper PDF and are not yet reflected in it. Default script outputs used by the paper are unchanged.
+
+- **Recovery scenarios.** `myopia_full_recovery.py` now prints every slow-recovery scenario and a rounding check. On the raw means the two-hour reversible scenario fit best (0.810 µm RMSE vs 0.857 µm for a persistent offset). Shifting each text-rounded mean by ±0.5 µm moved each scenario's RMSE by about 0.42 µm, against at most 0.05 µm between scenarios, and the ranking flipped after control subtraction. The 20-minute record cannot rank recovery times from two hours to infinity.
+- **Expansion direction and wall support.** `myopia_eye_mechanics.py` adds `--expansion thickness` (expansion along the shell normal only) and `--foundation K` (elastic support on the outer sclera, MPa/mm). With thickness-only expansion, the free-wall retina moved forward by 78–91% of the choroidal thickening, and the outer sclera moved 0.6–1.9 µm away from the cornea at every tested width. The paper's large outward bulge (7.84 µm) and the sign reversal with expansion width both depend on isotropic in-plane growth against the clamped rim.
+- **Amplitude uncertainty and scale.** `myopia_off_exposure.py` now reports the four per-participant residuals behind the illustrative 2.890 µm wall amplitude (descriptive 95% t interval −14.74 to +8.96 µm, which includes zero). It also reports the scale reference: about 373 µm of shortening per dioptre in the reduced eye, roughly 129 times the mean amplitude.
+
 ## Research status and contributions
 
 This repository is a completed snapshot of an independent exploratory study. No ongoing experiments or active maintenance are planned at publication.
