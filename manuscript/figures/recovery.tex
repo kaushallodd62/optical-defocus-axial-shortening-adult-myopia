@@ -1,5 +1,6 @@
 % Numbers from analysis/myopia_full_recovery.py on the unadjusted means.
-% The fast time constant is at zero on both fits. Curves show t > 0.
+% The fast time constant is at zero on all fits. Curves show t > 0.
+% Slow amplitudes: persistent 5.580, seven-day 5.5859682, two-hour 6.0765717 um.
 \pgfplotsset{
   recovery axis/.style={
     width=\linewidth,height=4.9cm,
@@ -23,6 +24,8 @@
   \addplot[wallblue,very thick,domain=0.02:20,samples=60,no marks] {5.580};
   \addplot[decaypurple,very thick,dashed,domain=0.02:20,samples=60,no marks]
     {5.5859682*exp(-x/10080)};
+  \addplot[fastorange,very thick,dotted,domain=0.02:20,samples=60,no marks]
+    {6.0765717*exp(-x/120)};
   \addplot[black,only marks,mark=*,mark size=1.8pt] coordinates
     {(0,8)(2,5)(5,6.2)(10,6.4)(15,6.3)(20,4)};
 \end{axis}
@@ -39,6 +42,8 @@
   \addplot[wallblue,very thick,domain=0.001:7,samples=60,no marks] {5.580};
   \addplot[decaypurple,very thick,dashed,domain=0.001:7,samples=60,no marks]
     {5.5859682*exp(-x/7)};
+  \addplot[fastorange,very thick,dotted,domain=0.001:7,samples=200,no marks]
+    {6.0765717*exp(-12*x)};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
@@ -47,8 +52,10 @@
 \begin{tikzpicture}[font=\footnotesize]
   \draw[wallblue,very thick] (0,0)--(.55,0);
   \node[anchor=west] at (.59,0) {Persistent offset};
-  \draw[decaypurple,very thick,dashed] (4,0)--(4.55,0);
-  \node[anchor=west] at (4.59,0) {Seven-day decay};
-  \fill (8.0,0) circle (1.8pt);
-  \node[anchor=west] at (8.12,0) {Published group mean};
+  \draw[decaypurple,very thick,dashed] (3.6,0)--(4.15,0);
+  \node[anchor=west] at (4.19,0) {Seven-day decay};
+  \draw[fastorange,very thick,dotted] (7.0,0)--(7.55,0);
+  \node[anchor=west] at (7.59,0) {Two-hour decay};
+  \fill (10.5,0) circle (1.8pt);
+  \node[anchor=west] at (10.62,0) {Published group mean};
 \end{tikzpicture}

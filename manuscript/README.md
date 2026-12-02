@@ -1,6 +1,6 @@
 # LaTeX manuscript source
 
-This directory contains the source used to build [the published PDF](../paper/optical-defocus-and-axial-shortening-in-adults.pdf).
+This directory contains the manuscript source. It was revised on 2026-12-01 with post-publication sensitivity analyses; [the released PDF](../paper/optical-defocus-and-axial-shortening-in-adults.pdf) was built from the earlier version and needs rebuilding.
 
 ## Compile
 

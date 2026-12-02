@@ -17,6 +17,7 @@ python3 analysis/myopia_full_recovery.py
 python3 analysis/myopia_measurement_design.py
 python3 analysis/myopia_wall_proxy.py "$B"
 python3 analysis/myopia_adult_choroid_benchmark.py
+python3 analysis/myopia_eye_mechanics.py "$G" --workbook "$B"
 python3 analysis/myopia_eye_mechanics.py "$G" --workbook "$B" \
     --patch-width 0.75 --patch-width 2
 python3 analysis/myopia_eye_mechanics.py "$G" --workbook "$B" \
