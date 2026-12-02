@@ -8,15 +8,18 @@ This independent study reanalyzes published optical-defocus measurements and use
 
 ## Findings
 
-- On alternating-blur schedules withheld from fitting, the signed-exposure model had a group-mean RMSE of 2.48 µm. One- and two-state relaxation models gave 5.16 and 4.37 µm. The schedules came from the same 16 adults as the fitting data.
-- Continuous and interrupted myopic defocus produced different mean changes, with an inconclusive comparison. A persistent offset and a fully reversible slow-recovery scenario fit the published 20-minute record almost equally well.
-- A fixed-wall, one-for-one choroid rule did not improve nominal prediction errors in two external adult checks. The four-month peripheral-defocus study reported a between-eye contrast. Persistent structural shortening remains unestablished.
+- **Scale.** In four myopic adults, optical shortening beyond choroidal thickening averaged 2.89 µm (descriptive 95% t interval for the signed residual, −14.74 to +8.96 µm). Even if entirely structural, that corresponds to about 0.008 D, whereas removing 1.00 D needs about 373 µm of shortening in a reduced eye.
+- **Persistence cannot be tested with existing data.** Recovery scenarios with slow time constants from two hours to infinity fit the published 20-minute record within 0.05 µm of each other. That spread is smaller than the effect of rounding in the published means, and the ranking reverses after control subtraction.
+- **Wall motion.** With choroidal expansion confined to the thickness direction, the posterior-cap simulation moved the outer sclera slightly away from the cornea under every tested support. The fixed-wall, one-for-one choroid rule did not improve on zero change in two external adult checks.
+- **Short-term response.** On alternating-blur schedules withheld from fitting, the signed-exposure model had a group-mean RMSE of 2.48 µm, against 5.16 and 4.37 µm for one- and two-state relaxation models in the same 16 adults. Continuous versus interrupted myopic defocus was inconclusive.
+- **What a direct test needs.** Separating a persistent 2.89 µm shift from 30-day recovery at eight weeks would require registered posterior-wall position with total error below about ±0.8 µm on the adjusted group mean.
 
 ## Artifacts
 
 | Path | Contents |
 | --- | --- |
 | [Paper](paper/optical-defocus-and-axial-shortening-in-adults.pdf) | Methods, results, figures, references, and analysis commands |
+| [Manuscript](manuscript/README.md) | LaTeX source and figures for the paper |
 | [Analysis](analysis/) | Sixteen Python scripts for the adult reanalyses, recovery, and biomechanical benchmarks |
 | [Data](data/README.md) | Public workbook, derived group summaries, and data provenance |
 | [Scripts](scripts/) | Pinned geometry retrieval and a single analysis entry point |
@@ -35,16 +38,17 @@ bash scripts/reproduce.sh
 
 The runner retrieves a pinned external CAD file, verifies its SHA-256 hash, and prints the analysis results. The paper's reproduction appendix gives commands for individual analyses and explains calculations made directly from published tables.
 
-## Post-publication sensitivity analyses (2026-12-01)
+## Build the paper
 
-These checks were added after the first release. The LaTeX source in [manuscript/](manuscript/) and the PDF in [paper/](paper/) have been revised to include them (rebuilt with Tectonic 0.17.0). Default script outputs used by the original paper are unchanged, and `scripts/reproduce.sh` now also runs the uniform-expansion case quoted in the paper.
+The paper source is in [manuscript/](manuscript/). With [Tectonic](https://tectonic-typesetting.github.io/) installed, run `tectonic main.tex` from that directory. The released PDF was built with Tectonic 0.17.0.
 
-- **Recovery scenarios.** `myopia_full_recovery.py` now prints every slow-recovery scenario and a rounding check. On the raw means the two-hour reversible scenario fit best (0.810 µm RMSE vs 0.857 µm for a persistent offset). Shifting each text-rounded mean by ±0.5 µm moved each scenario's RMSE over a range of 0.42–0.44 µm, against at most 0.05 µm between scenarios, and the ranking flipped after control subtraction. The 20-minute record cannot rank recovery times from two hours to infinity.
-- **Expansion direction and wall support.** `myopia_eye_mechanics.py` adds `--expansion thickness` (expansion along the shell normal only) and `--foundation K` (elastic support on the outer sclera, MPa/mm). With thickness-only expansion, the free-wall retina moved forward by 78–91% of the choroidal thickening, and the outer sclera moved 0.6–1.9 µm away from the cornea at every tested width. The paper's large outward bulge (7.84 µm) and the sign reversal with expansion width both depend on isotropic in-plane growth against the clamped rim.
-- **Amplitude uncertainty and scale.** `myopia_off_exposure.py` now reports the four per-participant residuals behind the illustrative 2.890 µm wall amplitude (descriptive 95% t interval −14.74 to +8.96 µm, which includes zero). It also reports the scale reference: about 373 µm of shortening per dioptre in the reduced eye, roughly 129 times the mean amplitude.
+## Revision history
+
+- **1.1 (2026-12-01).** Revised after a referee-style review. The abstract and conclusion now lead with the scale of any structural change and the required posterior-wall precision. The recovery analysis reports every slow-recovery scenario, a rounding check, and the two-hour scenario in Figure 2. The mechanics add thickness-only choroidal expansion (`--expansion thickness`) and an elastic outer-wall support sweep (`--foundation K`). The off-exposure analysis reports the uncertainty of the wall amplitude and the micrometers-per-diopter scale. A mismatched diurnal-variation citation was removed, and `scripts/reproduce.sh` now also runs the uniform-expansion case quoted in Section 3.4. Every numerical result from version 1.0 is reproduced unchanged; the mechanics table gained an expansion column, and the new outputs are additions.
+- **1.0.** First release of the paper and analyses (commit `4f339d9`).
 
 ## Research status and contributions
 
-This repository is a completed snapshot of an independent exploratory study. No ongoing experiments or active maintenance are planned at publication.
+This repository is a snapshot of an independent exploratory study, revised once after publication (version 1.1). No new experiments are planned.
 
-Kaushal Lodd directed the study and authored the manuscript. OpenAI Codex assisted with literature review, extraction of published values, analysis code, computational checks, figures, and manuscript preparation.
+Kaushal Lodd directed the study and authored the manuscript. OpenAI Codex assisted with literature review, extraction of published values, analysis code, computational checks, figures, and manuscript preparation. Claude (Anthropic) assisted with the post-publication review, the version 1.1 sensitivity analyses, and the revision.
