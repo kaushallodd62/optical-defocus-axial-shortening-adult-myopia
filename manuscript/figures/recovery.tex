@@ -1,0 +1,54 @@
+% Numbers from analysis/myopia_full_recovery.py on the unadjusted means.
+% The fast time constant is at zero on both fits. Curves show t > 0.
+\pgfplotsset{
+  recovery axis/.style={
+    width=\linewidth,height=4.9cm,
+    ymin=0,ymax=9,ytick={0,2,4,6,8},
+    axis lines=left,axis line style={gray!80},
+    ymajorgrids,grid style={gray!20},
+    tick label style={font=\footnotesize},
+    label style={font=\footnotesize},
+    title style={font=\small,at={(0.5,1.04)}},
+    clip=false
+  }
+}
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  recovery axis,title={A. Measured recovery window},
+  xmin=0,xmax=20,xtick={0,5,10,15,20},
+  xlabel={Minutes after lens removal},ylabel={Optical shortening (\um)}
+]
+  \addplot[wallblue,very thick,domain=0.02:20,samples=60,no marks] {5.580};
+  \addplot[decaypurple,very thick,dashed,domain=0.02:20,samples=60,no marks]
+    {5.5859682*exp(-x/10080)};
+  \addplot[black,only marks,mark=*,mark size=1.8pt] coordinates
+    {(0,8)(2,5)(5,6.2)(10,6.4)(15,6.3)(20,4)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  recovery axis,title={B. Model projections},
+  xmin=0,xmax=7,xtick={0,1,3,5,7},
+  xlabel={Days after lens removal}
+]
+  \addplot[wallblue,very thick,domain=0.001:7,samples=60,no marks] {5.580};
+  \addplot[decaypurple,very thick,dashed,domain=0.001:7,samples=60,no marks]
+    {5.5859682*exp(-x/7)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{3pt}
+\begin{tikzpicture}[font=\footnotesize]
+  \draw[wallblue,very thick] (0,0)--(.55,0);
+  \node[anchor=west] at (.59,0) {Persistent offset};
+  \draw[decaypurple,very thick,dashed] (4,0)--(4.55,0);
+  \node[anchor=west] at (4.59,0) {Seven-day decay};
+  \fill (8.0,0) circle (1.8pt);
+  \node[anchor=west] at (8.12,0) {Published group mean};
+\end{tikzpicture}

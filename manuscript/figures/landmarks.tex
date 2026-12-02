@@ -1,0 +1,31 @@
+% Original schematic. The distances are qualitative.
+\begin{tikzpicture}[x=1.0cm,y=0.84cm,font=\small]
+  \definecolor{retinalink}{HTML}{344D74}
+  \definecolor{choroidfill}{HTML}{EABDAA}
+  \definecolor{sclerafill}{HTML}{C6DBDA}
+  \newcommand{\landmarkstrip}[4]{%
+    \node[anchor=east,align=right] at (3.18,#1) {#2};
+    \fill[choroidfill] (#3,#1-0.21) rectangle (#4,#1+0.21);
+    \draw[retinalink,very thick] (#3,#1-0.24) -- (#3,#1+0.24);
+  }
+  \fill[sclerafill] (11.05,-0.21) rectangle (12.12,0.21);
+  \fill[sclerafill] (11.80,0.79) rectangle (12.87,1.21);
+  \fill[sclerafill] (11.80,1.79) rectangle (12.87,2.21);
+  \draw[gray,densely dashed] (12.87,-0.32)--(12.87,2.40);
+  \draw[gray] (3.63,-0.38)--(3.63,2.41);
+  \node[above] at (3.63,2.48) {Corneal reference};
+  \node[above] at (10.55,2.48) {Posterior layers};
+  \landmarkstrip{2}{Before exposure}{10.58}{11.80}
+  \landmarkstrip{1}{Choroid thickens\\wall stationary}{9.83}{11.80}
+  \landmarkstrip{0}{Wall moves inward\\thickness unchanged}{9.83}{11.05}
+  \foreach \y/\x in {2/10.58,1/9.83,0/9.83} {
+    \draw[<->,semithick,retinalink] (3.65,\y)--(\x-0.05,\y);
+    \node[fill=white,inner sep=1pt] at (6.65,\y) {Optical AL};
+  }
+  \draw[retinalink,very thick] (4.70,-0.75)--(5.15,-0.75);
+  \node[anchor=west] at (5.18,-0.75) {Retinal landmark};
+  \fill[choroidfill] (8.10,-0.64) rectangle (8.43,-0.86);
+  \node[anchor=west] at (8.50,-0.75) {Choroid};
+  \fill[sclerafill] (10.37,-0.64) rectangle (10.70,-0.86);
+  \node[anchor=west] at (10.78,-0.75) {Sclera};
+\end{tikzpicture}

@@ -1,0 +1,293 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx}
+\usepackage{caption}
+\usepackage{tikz,pgfplots}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Optical defocus and axial shortening in adults},
+  pdfauthor={Kaushal Lodd},
+  pdfsubject={Secondary analysis of published defocus data and biomechanical simulations}
+}
+
+\pgfplotsset{compat=1.18}
+\captionsetup{font=small,labelfont=bf}
+\setcounter{tocdepth}{1}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\AL}{\mathrm{AL}}
+\newcommand{\ChT}{\mathrm{ChT}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\definecolor{wallblue}{HTML}{206B73}
+\definecolor{decaypurple}{HTML}{754B82}
+\raggedbottom
+
+\title{\textbf{Optical defocus and axial shortening in adults}\\[4pt]
+       \large Secondary analysis of published measurements and biomechanical simulations}
+\author{Kaushal Lodd\\[2pt]
+  \small Student, University of Minnesota Twin Cities\\
+  \small \href{mailto:lodd0002@umn.edu}{\nolinkurl{lodd0002@umn.edu}}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small The author conducted this study independently. The University of Minnesota was not involved, and the author speaks in a personal capacity.
+\end{center}
+
+\begin{abstract}
+\noindent\textbf{Purpose.}
+To evaluate models of adult axial-length responses to optical defocus and determine whether the available observations constrain persistent shortening of the posterior eye wall.
+
+\noindent\textbf{Methods.}
+We reanalyzed a public participant workbook and published group summaries of continuous, alternating, interrupted, and peripheral defocus. We compared models on exposure schedules and visits excluded from fitting, tested a fixed-wall choroid model in two external adult studies, and simulated how choroidal expansion can move retinal and scleral landmarks.
+
+\noindent\textbf{Results.}
+In 16 adults, signed exposure predicted post-switch group means with a root-mean-square error of \(2.48\,\um\), compared with \(5.16\) and \(4.37\,\um\) for one- and two-state relaxation models. The continuous-versus-interrupted shortening contrast was inconclusive. A persistent offset and a fully reversible model with an assumed seven-day time constant fitted the same 20-minute recovery record with errors of \(0.857\) and \(0.856\,\um\). The fixed-wall choroid rule had higher nominal errors in both external adult checks. The four-month optical result was a between-eye contrast.
+
+\noindent\textbf{Conclusions.}
+The published measurements support tests of short-term optical responses. Persistence and the site of tissue movement remain unresolved. The required evidence is separate, registered posterior-wall measurements in the same eyes during post-exposure follow-up.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Axial myopia, optical defocus, axial length, choroid, sclera, recovery
+
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}
+
+In myopia, light from a distant object focuses in front of the retina when accommodation is relaxed. Accommodation is a change in the eye's focusing power. In axial myopia, the eye is too long relative to its optical power. Refractive error, measured in diopters (D), depends on both optical power and ocular geometry \citep{flitcroft2019}. Imposed myopic defocus shifts the focal plane in front of the retina, and hyperopic defocus shifts it behind. The sign of induced defocus and the participant's refractive status describe different characteristics. Short-term human experiments report small optical axial-length changes under imposed defocus \citep{read2010,delshad2020alternating,delshad2020recovery}.
+
+Optical biometry estimates axial length (AL) from the anterior cornea to the retinal pigment epithelium. The choroid is a vascular layer between the retina and the sclera, the fibrous shell of the eye. Optical coherence tomography (OCT) can estimate choroidal thickness (ChT) and, where visible, delineate the scleral boundaries. A retina-referenced AL reading can therefore shorten when the choroid thickens or when the posterior wall moves inward (Figure~\ref{fig:landmarks}). Eye length and ChT also vary over the course of a day, making time-matched controls useful \citep{chakraborty2011,park2021}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/landmarks}
+  \caption{Axial landmarks and two possible sources of optical shortening. Each strip shows a schematic cross-section with the corneal reference to the left. The dashed guide marks the original outer scleral position. Representative geometry is shown without anatomical scale.}
+  \label{fig:landmarks}
+\end{figure}
+
+We evaluated whether models calibrated on continuous blur could predict held-back schedules, whether ChT could explain AL changes, and whether the observed recovery period could distinguish a reversible response from a persistent one. We define persistent structural shortening as a sustained decrease from the same eye's pre-exposure baseline in the distance from an anterior reference to the posterior wall after exposure has stopped. A corresponding change in refraction would address the functional implication for myopia.
+
+\section{Methods}
+
+\subsection{Study design and outcomes}
+
+This exploratory secondary analysis used a public participant workbook, published tables, digitized group means, and simulations (Table~\ref{tab:datasets}). The work used no newly collected observations. Some Delshad experiments involved overlapping participants \citep{delshad2018}. Holding out a schedule or visit in the same cohort tests prediction under a new input or at a later time. An independent cohort tests transfer under potentially different conditions. For within-eye comparisons, changes were computed as follow-up minus baseline. Positive values indicate lengthening or thickening.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Main datasets and outcomes used in the secondary analyses. Sample sizes refer to the units used in each stated comparison.}
+\label{tab:datasets}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Source & Sample & Outcome used \\
+\midrule
+Delshad et al. \cite{delshad2020alternating} & 16 adults, 4 with myopia & Participant-level AL across six one-hour schedules and endpoint ChT. \\
+Delshad et al. \cite{delshad2020recovery,delshad2021breaks,delshad2018} & 26 adults in recovery, 9 with myopia. 16 adults in spacing. & Group AL trajectories at lens removal, during recovery, and across clear-break schedules. \\
+Ingrassia and Schaeffel \cite{ingrassia2026} & 15 adults with myopia in the comparison & Independent 30-minute continuous-defocus AL endpoint. \\
+Kubota et al. \cite{kubota2022} & 7 adults with myopia & Monthly baseline-adjusted between-eye AL contrasts during four months of treatment. \\
+Chakraborty et al. \cite{chakraborty2012} & 13 adults without myopia & Five paired AL and ChT group means per day on baseline, exposure, and next-day recovery days. \\
+Li et al. \cite{li2026} & 22 adults for AL and 21 for ChT & Between-eye contrasts at a 60-minute endpoint, stratified by filter. \\
+Wang et al. \cite{wang2016} & 17 children per arm in the comparison & Clear-viewing-adjusted AL and ChT at exposure end and at one and two hours after removal. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Alternating defocus and clear-viewing breaks}
+
+In the alternating experiment, model parameters were estimated using the four post-baseline measurements under each continuous defocus direction. The signed-exposure model estimated a slope through baseline for each direction. It accumulated the slope multiplied by the time exposed to that direction. Two first-order relaxation models used one shared state or two direction-specific states. For a state \(x\) driven toward a target \(a\) for duration \(\Delta t\), the update was
+\begin{equation}
+  x_{\mathrm{next}} = a + (x-a)\exp(-\Delta t/\tau).
+  \label{eq:relaxation}
+\end{equation}
+Here \(\tau\) is a time constant. The two-state model directed an inactive state toward zero using its fitted onset constant as the decay constant. The continuous records provide no separate estimate of that decay constant. The primary score was root-mean-square error (RMSE) over ten held-back group means after the first change in blur direction. For the error differences, 5,000 bootstrap samples resampled participants with all their visits and refitted the models. Visit-level repeatability was examined separately within the four participants classified as myopic \citep{delshad2020alternating}.
+
+The longer-break schedule used four cycles of two minutes of clear viewing and 15 minutes of blur. The shorter schedule used eight cycles of one minute clear and 7.5 minutes of blur. Each schedule started with clear viewing and ended under blur at 68 elapsed minutes, after 60 minutes of exposure. We fitted the myopic onset curve to five continuous group means. For the interrupted predictions, Equation~\ref{eq:relaxation} used a carried-over state of \(q^{c/2}x\) at the start of a new blur block, where \(c\) is the clear interval in minutes. We scored cumulative exposure (\(q=1\)), partial carryover (\(q=0.63\)), a full reset (\(q=0\)), and zero AL change on the four longer-break endpoints.
+
+For hyperopic defocus, the carryover fraction at two minutes was \(q=0.37\). Both partial fractions came from a separate recovery experiment. An alternative hyperopic model also reduced the target after the first block by a factor of approximately \(0.49^{c/2}\). The matched-calibration comparison used the first two longer-break endpoints for both models, scored the last two, and tested transfer to all eight shorter-break endpoints \citep{delshad2020recovery,delshad2021breaks,delshad2018}.
+
+\subsection{Independent adult comparison and peripheral defocus}
+
+We carried the continuous-onset parameters into the independent 30-minute cohort and compared the group-mean error with zero change \citep{ingrassia2026}. For peripheral defocus, the favorable contrast was
+\begin{equation}
+  d_{i,m}=\Delta\AL_{\mathrm{fellow},i,m}-\Delta\AL_{\mathrm{treated},i,m},
+  \label{eq:relative}
+\end{equation}
+for participant \(i\) at month \(m\). We used the published baseline-adjusted visits directly. An individual linear forecast fitted to months one through three was tested against month four and compared with zero relative change and carrying forward month three. A positive value of \(d\) is compatible with the treated eye shortening or lengthening less than the fellow eye \citep{kubota2022}.
+
+\subsection{Recovery and tissue measurements}
+
+The recovery analysis used six group means, beginning with the last reading under the lens and ending 20 minutes after removal. We fitted the magnitude of optical shortening with
+\begin{equation}
+  S(t) = A_f\exp(-t/\tau_f)+A_s\exp(-t/\tau_s),\qquad A_f,A_s\geq 0 .
+  \label{eq:recovery}
+\end{equation}
+The slow time constant \(\tau_s\) was fixed in each scenario at 2 hours, 16 hours, 3 days, 7 days, or infinity, which represents a persistent offset. The candidate \(\tau_f=0\) uses the instantaneous-decay limit, with the fast multiplier equal to one at \(t=0\) and zero for \(t>0\). We minimized unweighted squared error over each scenario and repeated the fit after subtracting approximate means from the clear-viewing condition. These time constants define sensitivity cases. The six observations are repeated means of the same participants, and paired sampling covariances cannot be recovered from the plotted means \citep{delshad2020recovery,delshad2018}.
+
+For a stationary inner scleral boundary, the geometric prediction is \(\widehat{\Delta\AL}=-\Delta\ChT\). With matched landmarks, timing, and a common measurement axis, the residual
+\begin{equation}
+  R = \Delta\AL+\Delta\ChT
+  \label{eq:residual}
+\end{equation}
+approximates change in the position of the inner scleral interface. Tracking the outer scleral surface requires a separate measurement. The two adult checks tested this fixed rule without refitting. Chakraborty et al.'s recovery-day means were matched to the baseline-day means by nominal visit time. We compared same-eye changes and repeated the calculation after subtracting changes in the fellow eye. Differencing cancels the shared normalization of the plotted curves. We used a conservative reading allowance of \(0.25\,\um\) per digitized mean and propagated it through the contrast and RMSE. Li et al.'s publication supplied acute defocused-minus-fellow contrasts, one group mean per filter and outcome \citep{chakraborty2012,li2026}.
+
+\subsection{Biomechanical simulation}
+
+A finite-element model represented a rotationally symmetric posterior section of radius \(4\,\mathrm{mm}\) from the Feel++ human eye geometry. The cap rim was constrained, and the outer scleral surface was either fixed or allowed to move. The model assumed small-strain elasticity for retina, choroid, and sclera. We prescribed uniform or spatially localized expansion strain and scaled it to yield \(9.225\,\um\) of central choroid thickening. The prescribed expansion allows a sensitivity test of motion and support. It supplies no biological law linking defocus to tissue growth or repair \citep{delshad2020alternating,sala2024,feelgeometry}. Appendix~\ref{app:mechanics} gives model and follow-up details.
+
+\section{Results}
+
+\subsection{Alternating and interrupted defocus}
+
+The signed-exposure model achieved \(2.48\,\um\) RMSE on the ten post-switch group means. The one- and two-state models achieved \(5.16\) and \(4.37\,\um\). Bootstrap intervals for their excess error relative to signed exposure were \(0.64\) to \(4.21\,\um\) and \(0.12\) to \(3.21\,\um\), respectively (95\% interval). At 60 minutes the signed model predicted \(-0.31\,\um\) for each equal-dose schedule, while observed means ranged from \(-4.49\) to \(+0.41\,\um\). Among four adults with myopia, all had a shorter optical reading after the first 15 minutes on at least two of three front-focus visits. The mean within-person front-minus-behind contrast was \(-4.97\,\um\) (descriptive 95\% \(t\) interval, \(-14.18\) to \(+4.24\,\um\)) \citep{delshad2020alternating}.
+
+In the myopic-defocus spacing experiment, continuous and interrupted exposures ended at approximately \(-4.6\) and \(-2.1\,\um\) after 60 minutes of total blur. The paired difference was inconclusive (\(P=0.347\)). The continuous fit scored \(0.74\,\um\) RMSE. On the four interrupted readings, errors were \(0.83\,\um\) for full reset, \(1.47\,\um\) for zero change, \(1.62\,\um\) for partial carryover, and \(2.46\,\um\) for cumulative exposure. Alternative near-best continuous fits sometimes favored zero change. No readings were taken inside the breaks \citep{delshad2021breaks,delshad2018}.
+
+For hyperopic defocus, apparent mean elongation following a longer clear-break schedule was smaller than the recovery-based model predicted, even under full reset. A lower target after longer breaks reduced RMSE from \(1.80\) to \(0.64\,\um\) on two held-back endpoints. On the held-back shorter-break schedule in the same cohort, the corresponding shorter-break errors were \(2.21\) and \(2.35\,\um\). The fitted target reduction did not improve this transfer \citep{delshad2020recovery,delshad2021breaks,delshad2018}.
+
+\subsection{Adult transfer and longer exposure}
+
+At 30 minutes, the continuous fit predicted \(-3.14\,\um\) in the independent myopic adult comparison. The observed mean was \(-1.10\,\um\) (standard deviation, \(10.2\,\um\)). The descriptive 95\% \(t\) interval for that mean, \(-6.75\) to \(+4.55\,\um\), included the fitted and zero-change predictions. Zero change was closer. The independent comparison used a different lens strength, viewing setup, and sample composition \citep{ingrassia2026}.
+
+At month four of the peripheral-defocus study, the mean contrast in Equation~\ref{eq:relative} was \(+16.33\,\um\) (standard deviation, \(19.19\,\um\), and descriptive 95\% \(t\) interval, \(-1.42\) to \(+34.07\,\um\)). The linear forecast predicted \(+13.34\,\um\) on average. Individual RMSEs were \(10.70\,\um\) for the linear forecast, \(8.90\,\um\) for the previous-visit forecast, and \(24.13\,\um\) for zero relative change. The visits occurred during the program. The published contrast does not identify the absolute change in either eye or a response after withdrawal \citep{kubota2022}.
+
+\subsection{Recovery and persistence}
+
+With all six available means, the persistent and seven-day reversible fits had RMSEs of \(0.857\) and \(0.856\,\um\). Both errors were \(1.209\,\um\) after subtraction of the clear-condition means. Both fits selected the instantaneous-decay limit for the fast component. The observation times did not resolve that component. The raw persistent and seven-day predictions diverged by \(0.74\,\um\) at 24 hours and \(1.94\,\um\) at 72 hours. Both comparisons are projections beyond the last observation (Figure~\ref{fig:recovery}). In the same simulations, a direct wall measurement gives a \(5.58\,\um\) gap at 24 hours if the persistent displacement occurs at the wall and all reversible displacement is in front of it. If both occur at the wall, the predicted wall gap equals the optical gap \citep{delshad2020recovery,delshad2018}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/recovery}
+  \caption{Observed optical shortening and two fitted scenarios. Left, six group means from 26 adults, including nine with myopia. Time zero is the final reading before lens removal. The post-removal fitted lines are nearly coincident over 20 minutes. Right, projections with a constant offset or a seven-day exponential time constant. No measurements contributed beyond the 20-minute window. Means use rounded values from the article and digitized intermediate values from the thesis \citep{delshad2020recovery,delshad2018}.}
+  \label{fig:recovery}
+\end{figure}
+
+\subsection{Choroid and posterior tissue motion}
+
+In the four myopic participants in the alternating-defocus workbook, continuous front-focus blur gave mean changes of \(-12.13\,\um\) in AL and \(+9.22\,\um\) in ChT, yielding an arithmetic residual of \(-2.90\,\um\). Optical length was recorded under blur, while OCT was performed after lens removal. The difference in measurement timing limits the interpretation of the residual \citep{delshad2020alternating}.
+
+The one-for-one ChT rule failed to improve predictions over the comparison baseline in either adult check (Table~\ref{tab:choroid}). For next-day recovery, the raw same-eye error rose from \(3.32\) to \(6.27\,\um\). The smaller difference after fellow-eye adjustment was within the digitization allowance propagated through both errors. Li et al.'s between-eye AL contrasts were \(-8.20\,\um\) under the neutral-density filter and \(-1.11\,\um\) under the longpass filter. The ChT rule predicted \(+0.73\) and \(+4.56\,\um\), respectively. We used the signed ChT means in the article abstract, which agree with the reported test-statistic signs. The article text contains an inconsistent sign and standard error. The AL and ChT group means differ in sample size, and the comparison does not identify an individual paired residual \citep{chakraborty2012,li2026}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Prediction errors for adult fixed-wall comparisons, in micrometers. Next-day values are RMSE across five time-matched group means. Immediate-response values are absolute errors on the single reported group contrast for each filter. The reference model predicts zero change in the stated comparison \citep{chakraborty2012,li2026}.}
+\label{tab:choroid}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Comparison & Reference model & ChT rule \\
+\midrule
+Next day, previously defocused eye & 3.32 & 6.27 \\
+Next day, adjusted for fellow eye & 3.52 & 3.79 \\
+Immediate response, neutral density & 8.20 & 8.93 \\
+Immediate response, longpass & 1.11 & 5.67 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+With uniform choroid expansion, the fixed-wall simulation moved the retinal interface forward by \(9.24\,\um\). Freeing the outer wall reduced forward retinal motion to \(0.62\,\um\) and produced \(7.84\,\um\) of outward wall motion. With the outer wall free, both localized and broad profiles moved the retinal interface forward. Their outer-wall predictions were \(1.36\,\um\) inward and \(1.13\,\um\) outward, respectively. The opposite signs persisted under mesh refinement. Both cases used the same central ChT change, so central thickening alone did not fix the direction of simulated wall motion.
+
+\section{Discussion}
+
+The adult evidence supports a small, protocol-dependent short-term optical response to defocus. Signed exposure described switching better than the two relaxation models in the same cohort, while continuous-exposure parameters did not improve on zero change at a separate myopic adult endpoint. The clear-break comparisons are limited by an absence of within-break readings and by sensitivity to the continuous calibration. They provide limited support for choosing a spacing schedule.
+
+The geometry and timing problems are distinct. Optical AL ends at the retina, and a measured ChT change can partly account for a shift in that reading. The fixed-wall rule gave higher nominal prediction errors in the independent adult checks. That result leaves several explanations open, including a moving inner wall, variation in the spatial pattern of thickening, and measurement timing or registration. The finite-element comparisons show why both a central thickness reading and AL can agree with different simulated outer-wall directions. The recovery analysis also shows that even if the tissue responsible were known, a 20-minute observation window cannot distinguish slow recovery from an enduring offset.
+
+The four-month data add a treatment-period comparison between eyes. With both eyes lengthening, the treated eye could still show the same favorable contrast. Follow-up in different populations or for different interventions helps explain what to measure, with limited transfer to adult defocus \citep{ostrin2024,wang2016,liu2022,ando2017}. Appendix~\ref{app:mechanics} summarizes the animal, load, and imaging comparisons. The sources examined did not yield a verified public series with time-matched AL, ChT, and independent outer-wall position before and repeatedly after defocus in adults with myopia.
+
+A further acute study could compare continuous defocus with time-matched clear viewing in an independent myopic adult cohort. A structural study would also require repeated measurements of the same registered posterior-wall landmark relative to an anterior reference after lens removal. Refraction would address whether structural shortening improved distance focus. Precision and duration should be chosen around the effects and rates the study aims to distinguish.
+
+\section{Conclusion}
+
+Defocus provides an adult benchmark for short-term optical axial-length responses. The available observations leave the posterior-wall movement and its persistence unresolved. Independent imaging and serial off-exposure measurements are needed to test lasting structural shortening.
+
+\section{Data and code availability}
+
+The participant workbook is published as \href{https://doi.org/10.1371/journal.pone.0243076.s001}{Supporting Information S1} to Delshad et al. Group values and source figures are identified in the relevant methods and results. The research repository is available at
+\href{https://github.com/kaushallodd62/optical-defocus-axial-shortening-adult-myopia}{\nolinkurl{github.com/kaushallodd62/optical-defocus-axial-shortening-adult-myopia}}.
+It contains the derived data and 16 analysis scripts in its \texttt{data/} and \texttt{analysis/} directories. Appendix~\ref{app:reproduction} lists the commands and specifies calculations performed directly from published summaries. This secondary analysis used public sources and simulations.
+
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with literature review, extraction of published values, analysis code, computational checks, figures, and manuscript preparation. Kaushal Lodd directed the study and is the author.
+
+\appendix
+\section{Biomechanical scenarios and comparator studies}
+\label{app:mechanics}
+
+The posterior-cap simulation used axisymmetric linear elasticity. For test displacement \(v\) and displacement \(u\), the weak equilibrium equation was
+\begin{equation}
+ \int_{\Omega} r\,\varepsilon(v):\mathsf{C}
+ \bigl[\varepsilon(u)-\varepsilon^{*}\bigr]\,dr\,dz=0 ,
+\end{equation}
+where \(r\) is the radial coordinate, \(\mathsf{C}\) is the elastic stiffness tensor, and \(\varepsilon^{*}\) is the imposed isotropic expansion strain in the choroid. The axis condition constrained radial motion. The fixed rim was retained in both outer-wall cases. The localized and broad expansion profiles used Gaussian radial widths of \(0.75\) and \(2\,\mathrm{mm}\), respectively. Mesh spacings were \(0.20\), \(0.10\), and \(0.05\,\mathrm{mm}\) \citep{sala2024,feelgeometry}.
+
+The off-exposure simulation treated \(w_0=2.890\,\um\) as an illustrative wall displacement, taken from the difference between the conditioned fixed-wall model and the short-term optical mean. At elapsed time \(t\), the difference between the persistent case and exponential wall recovery with time constant \(\tau\) is
+\[
+  g(t;\tau)=w_0\,[1-\exp(-t/\tau)].
+\]
+At 56 days, this gives \(2.443\,\um\) for \(\tau=30\) days and \(1.754\,\um\) for \(\tau=60\) days. With an equal, bounded total error on each prediction, nonoverlap requires an error half-width less than \(g/2\). A half-width of \(0.8\,\um\) meets both illustrative cases. This is an adjusted group-mean error budget under stated assumptions. It is separate from an instrument specification or sampling confidence interval. The reduced-eye calculation with fixed optical power gives a refractive change of approximately \(+0.008\) D for the illustrative offset.
+
+\paragraph{Pediatric and animal comparisons.}
+In schoolchildren, the fixed-wall rule scored \(3.78\,\um\) RMSE against \(7.28\,\um\) for zero recovery at one and two hours, when referenced to lens removal and adjusted for clear viewing. On the original pre-blur baseline the mean residuals were \(-1.17\) and \(-6.35\,\um\), respectively. The covariance of the paired means and outer-wall movement remain unknown \citep{wang2016}. In chicks, adding ChT to vitreous depth lowered error from \(69.5\) to \(34.9\,\um\) across 12 held-back protocols. The ultrasound-derived target shares components with the predictors. In a separate lens-removal experiment, the two-component rule achieved \(50.2\,\um\) error on relative changes, compared with \(135.8\,\um\) for vitreous change alone and \(15.0\,\um\) after adding anterior chamber and lens terms. Despite negative relative contrasts in some groups, the treated eyes grew on average in all four groups. Other juvenile animal observations document absolute shortening with different measurement endpoints \citep{zhu2013,zhuwallman2009,zhumcfadden2020}.
+
+\paragraph{Mechanical load and imaging.}
+Under a \(25\,\mathrm{mmHg}\) increment, the small human cap predicted about \(32\,\um\) of outward movement, compared with about \(220\,\um\) measured peripapillary motion in a porcine inflation experiment. A porcine shell estimated \(215\,\um\) at the endpoint and missed intermediate pressures. A stiffening curve fitted at lower pressure had a nominal \(2.1\,\um\) RMSE on higher loads in that study. The digitized means have a reading allowance of about \(4\,\um\). In a separate single-eye experiment with different loading support and sampling, it scored \(46.9\,\um\) at the pole, versus \(10.8\,\um\) for the original shell \citep{pavlatos2018,whitford2016}. Spaceflight MRI and optical biometry showed group changes in the same direction and differed in magnitude. Their measurement axes and anatomical endpoints differed \citep{sater2021}. Adult red-light treatment gave approximately \(-60\,\um\) of optical length change and \(+18\,\um\) of ChT change by one month, without an independent wall reading or dedicated withdrawal follow-up \citep{liu2022}. Surgical MRI in adults with myopic retinal complications provides an independent example of posterior shape change under mechanical intervention \citep{ando2017}.
+
+\section{Reproduction of the analyses}
+\label{app:reproduction}
+
+The saved scripts were rerun on Python 3.12 with NumPy 2.5.5, openpyxl 3.1.5, and, for mechanics, Gmsh 4.15.2, SciPy 1.18.1, and scikit-fem 12.0.2. From the repository root, install the dependencies in \texttt{requirements.txt} and run \texttt{python3 scripts/fetch\_geometry.py} to obtain the CAD input. Then run \texttt{bash scripts/reproduce.sh} or use the equivalent commands below. The geometry source is pinned to \href{https://github.com/feelpp/mesh.eye/tree/984627af0c5dfda6c3832a5fc36f10d84d2e52ab}{commit 984627a}.
+
+
+
+\begingroup
+\footnotesize
+\begin{verbatim}
+B=data/raw/delshad-2020-biometry.xlsx
+G=data/raw/feelpp-eye/Eye.step
+D=data/derived
+
+python3 analysis/myopia_defocus_benchmark.py "$B"
+python3 analysis/myopia_recovery_benchmark.py "$B"
+python3 analysis/myopia_break_response.py "$D/clear_break_hyperopic_means.csv"
+python3 analysis/myopia_spacing.py "$D/clear_break_myopic_means.csv"
+python3 analysis/myopia_repeatability.py "$B"
+python3 analysis/myopia_adult_defocus_course.py
+python3 analysis/myopia_reversal_identifiability.py
+python3 analysis/myopia_full_recovery.py
+python3 analysis/myopia_measurement_design.py
+python3 analysis/myopia_wall_proxy.py "$B"
+python3 analysis/myopia_adult_choroid_benchmark.py
+python3 analysis/myopia_eye_mechanics.py "$G" --workbook "$B" \
+    --patch-width 0.75 --patch-width 2
+python3 analysis/myopia_off_exposure.py "$G" "$B"
+python3 analysis/myopia_chick_wall_proxy.py "$D/zhu_wallman_2009_chick_means.csv" \
+    --recovery "$D/zhu_mcfadden_2020_chick_recovery.csv"
+python3 analysis/myopia_pressure_check.py "$G"
+python3 analysis/myopia_porcine_pressure.py \
+    "$D/pavlatos_2018_pressure_displacement.csv" \
+    --external "$D/whitford_2016_pressure_displacement.csv"
+\end{verbatim}
+\endgroup
+
+The carry-forward RMSE is \(\sqrt{\sum_{i=1}^{7}(d_{i,4}-d_{i,3})^2/7}\) from Kubota et al.'s Table 3. The 60-day case is \(g(56;60)\) above. The pediatric residuals sum the control-adjusted endpoint and withdrawal changes before applying Equation~\ref{eq:residual}. The independent 30-minute interval uses a one-sample \(t\) interval from the reported mean and standard deviation \citep{kubota2022,wang2016,ingrassia2026}.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt plus 0.3pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
