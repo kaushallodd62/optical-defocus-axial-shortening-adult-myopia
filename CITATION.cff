@@ -3,6 +3,7 @@ message: "If you use this work, please cite the accompanying manuscript and the 
 title: "Optical Defocus and Axial Shortening in Adults"
 version: "1.1"
 date-released: 2026-12-01
+license: MIT
 authors:
   - family-names: Lodd
     given-names: Kaushal

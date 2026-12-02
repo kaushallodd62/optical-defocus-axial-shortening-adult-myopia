@@ -24,6 +24,7 @@ This independent study reanalyzes published optical-defocus measurements and use
 | [Data](data/README.md) | Public workbook, derived group summaries, and data provenance |
 | [Scripts](scripts/) | Pinned geometry retrieval and a single analysis entry point |
 | [Citation](CITATION.cff) | Citation metadata |
+| [License](LICENSE-data-and-text.md) | Terms for code, data, text, and third-party material |
 
 ## Reproduce the analyses
 
@@ -46,6 +47,10 @@ The paper source is in [manuscript/](manuscript/). With [Tectonic](https://tecto
 
 - **1.1 (2026-12-01).** Revised after a referee-style review. The abstract and conclusion now lead with the scale of any structural change and the required posterior-wall precision. The recovery analysis reports every slow-recovery scenario, a rounding check, and the two-hour scenario in Figure 2. The mechanics add thickness-only choroidal expansion (`--expansion thickness`) and an elastic outer-wall support sweep (`--foundation K`). The off-exposure analysis reports the uncertainty of the wall amplitude and the micrometers-per-diopter scale. A mismatched diurnal-variation citation was removed, and `scripts/reproduce.sh` now also runs the uniform-expansion case quoted in Section 3.4. Every numerical result from version 1.0 is reproduced unchanged; the mechanics table gained an expansion column, and the new outputs are additions.
 - **1.0.** First release of the paper and analyses (commit `4f339d9`).
+
+## License
+
+The code in `analysis/` and `scripts/` is under the [MIT License](LICENSE). The derived data in `data/derived/` are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The manuscript and paper are © 2026 Kaushal Lodd, all rights reserved. The included Delshad et al. workbook keeps its original CC BY 4.0 license. See [LICENSE-data-and-text.md](LICENSE-data-and-text.md) for details and third-party terms.
 
 ## Research status and contributions
 
